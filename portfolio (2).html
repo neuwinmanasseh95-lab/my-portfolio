@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neuwin Manasseh — ECE Portfolio</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Syne:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #050d1a;
+      --navy-2: #091428;
+      --navy-3: #0d1e3a;
+      --navy-4: #112348;
+      --blue: #1a4b8c;
+      --accent: #00c8ff;
+      --accent-dim: #007ea3;
+      --gold: #f0c040;
+      --text: #c9ddf5;
+      --text-dim: #6b8aaa;
+      --white: #eaf4ff;
+      --radius: 6px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--navy);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--navy-2);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent-dim);
+      border-radius: 3px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      height: 64px;
+      background: rgba(5, 13, 26, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(0, 200, 255, 0.08);
+    }
+
+    .nav-logo {
+      font-family: 'Orbitron', monospace;
+      font-size: .85rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color .25s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      min-height: 100vh;
+      padding: 100px 6vw 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── GRID BACKGROUND ── */
+    .grid-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(0, 200, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 200, 255, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    .noise::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: .4;
+    }
+
+    .section-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .8rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 3rem;
+    }
+
+    .section-title span {
+      color: var(--accent);
+    }
+
+    /* ───────────────────────────────────────────
+     PAGE 1 — COVER
+  ─────────────────────────────────────────── */
+    #cover {
+      display: flex;
+      align-items: center;
+      padding-top: 64px;
+      background: var(--navy);
+    }
+
+    #cover .section-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    /* Animated radar / circuit ornament */
+    .cover-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .radar-wrap {
+      position: relative;
+      width: 340px;
+      height: 340px;
+    }
+
+    .radar-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid rgba(0, 200, 255, 0.15);
+      animation: pulse-ring 3s ease-in-out infinite;
+    }
+
+    .radar-ring:nth-child(1) {
+      width: 80px;
+      height: 80px;
+      animation-delay: 0s;
+    }
+
+    .radar-ring:nth-child(2) {
+      width: 150px;
+      height: 150px;
+      animation-delay: .5s;
+    }
+
+    .radar-ring:nth-child(3) {
+      width: 230px;
+      height: 230px;
+      animation-delay: 1s;
+    }
+
+    .radar-ring:nth-child(4) {
+      width: 320px;
+      height: 320px;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes pulse-ring {
+
+      0%,
+      100% {
+        border-color: rgba(0, 200, 255, .12);
+      }
+
+      50% {
+        border-color: rgba(0, 200, 255, .45);
+      }
+    }
+
+    .radar-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      opacity: .7;
+      animation: glow-center 2s ease-in-out infinite;
+    }
+
+    @keyframes glow-center {
+
+      0%,
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: .7;
+      }
+
+      50% {
+        transform: translate(-50%, -50%) scale(1.3);
+        opacity: 1;
+      }
+    }
+
+    .radar-sweep {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 50%;
+      height: 1px;
+      transform-origin: left center;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      animation: sweep 4s linear infinite;
+    }
+
+    @keyframes sweep {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Cover text */
+    .cover-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+
+    .cover-tag::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .cover-name {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: .5rem;
+    }
+
+    .cover-name span {
+      color: var(--accent);
+      display: block;
+    }
+
+    .cover-role {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      margin-bottom: .4rem;
+      letter-spacing: .04em;
+    }
+
+    .cover-college {
+      font-size: .88rem;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 2rem;
+    }
+
+    .cover-objective {
+      background: rgba(0, 200, 255, 0.05);
+      border-left: 3px solid var(--accent);
+      padding: 1rem 1.2rem;
+      font-size: .88rem;
+      line-height: 1.7;
+      color: var(--text);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin-bottom: 2rem;
+    }
+
+    .contact-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+    }
+
+    .contact-pill {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--navy-3);
+      border: 1px solid rgba(0, 200, 255, 0.15);
+      border-radius: 999px;
+      padding: .45rem 1rem;
+      font-size: .75rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: border-color .2s, color .2s;
+    }
+
+    .contact-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .contact-pill .icon {
+      font-size: .95rem;
+    }
+
+    /* ───────────────────────────────────────────
+     PAGE 2 — ABOUT
+  ─────────────────────────────────────────── */
+    #about {
+      background: var(--navy-2);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-card {
+      background: var(--navy-3);
+      border: 1px solid rgba(0, 200, 255, 0.1);
+      border-radius: 12px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    .about-avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', monospace;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 1.2rem;
+    }
+
+    .about-stat-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .2rem;
+    }
+
+    .about-stat-val {
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .interest-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: 1.5rem;
+    }
+
+    .tag {
+      background: rgba(0, 200, 255, 0.08);
+      border: 1px solid rgba(0, 200, 255, 0.2);
+      border-radius: 4px;
+      padding: .3rem .75rem;
+      font-size: .72rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+    }
+
+    .about-bio {
+      font-size: .95rem;
+      line-height: 1.9;
+      color: var(--text);
+    }
+
+    .about-bio p {
+      margin-bottom: 1.2rem;
+    }
+
+    /* ───────────────────────────────────────────
+     PAGE 3 — EDUCATION
+  ─────────────────────────────────────────── */
+    #education {
+      background: var(--navy);
+    }
+
+    .edu-block {
+      background: var(--navy-3);
+      border: 1px solid rgba(0, 200, 255, 0.12);
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .edu-block::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      border-radius: 12px 12px 0 0;
+    }
+
+    .edu-degree {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: .3rem;
+    }
+
+    .edu-college {
+      font-size: .9rem;
+      color: var(--text-dim);
+      margin-bottom: .2rem;
+    }
+
+    .edu-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .75rem;
+      color: var(--gold);
+      background: rgba(240, 192, 64, .08);
+      border: 1px solid rgba(240, 192, 64, .2);
+      padding: .2rem .65rem;
+      border-radius: 4px;
+      display: inline-block;
+      margin-top: .4rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .edu-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .edu-list-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .8rem;
+    }
+
+    .edu-list {
+      list-style: none;
+    }
+
+    .edu-list li {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: .88rem;
+      color: var(--text);
+      padding: .45rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .edu-list li::before {
+      content: '▸';
+      color: var(--accent);
+      font-size: .6rem;
+      flex-shrink: 0;
+    }
+
+    /* ───────────────────────────────────────────
+     PAGE 4 — SKILLS
+  ─────────────────────────────────────────── */
+    #skills {
+      background: var(--navy-2);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--navy-3);
+      border: 1px solid rgba(0, 200, 255, 0.1);
+      border-radius: 12px;
+      padding: 1.8rem;
+      transition: border-color .3s, transform .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card:hover {
+      border-color: rgba(0, 200, 255, 0.4);
+      transform: translateY(-4px);
+    }
+
+    .skill-card-icon {
+      font-size: 1.6rem;
+      margin-bottom: .8rem;
+    }
+
+    .skill-card-title {
+      font-family: 'Orbitron', monospace;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    .skill-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: .6rem;
+    }
+
+    .skill-name {
+      font-size: .85rem;
+      color: var(--text);
+    }
+
+    .skill-bar-wrap {
+      width: 110px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .skill-bar {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--accent));
+      animation: bar-grow .8s ease forwards;
+      transform-origin: left;
+    }
+
+    @keyframes bar-grow {
+      from {
+        transform: scaleX(0);
+      }
+
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    /* ───────────────────────────────────────────
+     PAGE 5 — PROJECTS
+  ─────────────────────────────────────────── */
+    #projects {
+      background: var(--navy);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: var(--navy-3);
+      border: 1px solid rgba(0, 200, 255, 0.1);
+      border-radius: 14px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s, border-color .3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 200, 255, 0.35);
+    }
+
+    .project-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .project-card:hover::after {
+      opacity: 1;
+    }
+
+    .project-num {
+      font-family: 'Orbitron', monospace;
+      font-size: 3rem;
+      font-weight: 900;
+      color: rgba(0, 200, 255, 0.08);
+      line-height: 1;
+      margin-bottom: .8rem;
+    }
+
+    .project-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: .8rem;
+    }
+
+    .project-desc {
+      font-size: .87rem;
+      line-height: 1.75;
+      color: var(--text-dim);
+      margin-bottom: 1.2rem;
+    }
+
+    .project-features {
+      list-style: none;
+      margin-bottom: 1.2rem;
+    }
+
+    .project-features li {
+      font-size: .82rem;
+      color: var(--text);
+      padding: .3rem 0;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .project-features li::before {
+      content: '◆';
+      color: var(--accent);
+      font-size: .4rem;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+
+    .tech-badge {
+      background: rgba(26, 75, 140, 0.4);
+      border: 1px solid rgba(0, 200, 255, 0.2);
+      border-radius: 4px;
+      padding: .25rem .6rem;
+      font-size: .7rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+    }
+
+    /* ───────────────────────────────────────────
+     PAGE 6 — MINI PROJECTS
+  ─────────────────────────────────────────── */
+    #mini-projects {
+      background: var(--navy-2);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .mini-card {
+      background: var(--navy-3);
+      border: 1px solid rgba(0, 200, 255, 0.1);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: transform .3s, border-color .3s;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 200, 255, .3);
+    }
+
+    .mini-icon {
+      font-size: 2rem;
+      margin-bottom: .8rem;
+    }
+
+    .mini-title {
+      font-family: 'Orbitron', monospace;
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: .5rem;
+    }
+
+    .mini-sub {
+      font-size: .82rem;
+      color: var(--text-dim);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .mini-apps {
+      display: flex;
+      flex-direction: column;
+      gap: .35rem;
+    }
+
+    .mini-apps span {
+      font-size: .8rem;
+      color: var(--text);
+      padding: .3rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .mini-apps span::before {
+      content: '→';
+      color: var(--accent);
+      font-size: .7rem;
+    }
+
+    /* ───────────────────────────────────────────
+     PAGE 7 — ACHIEVEMENTS
+  ─────────────────────────────────────────── */
+    #achievements {
+      background: var(--navy);
+    }
+
+    .achieve-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .achieve-card {
+      background: var(--navy-3);
+      border: 1px solid rgba(0, 200, 255, 0.1);
+      border-radius: 12px;
+      padding: 1.8rem;
+      transition: transform .3s;
+    }
+
+    .achieve-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .achieve-icon {
+      font-size: 2rem;
+      margin-bottom: .8rem;
+    }
+
+    .achieve-title {
+      font-family: 'Orbitron', monospace;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .achieve-list {
+      list-style: none;
+    }
+
+    .achieve-list li {
+      font-size: .85rem;
+      color: var(--text);
+      line-height: 1.7;
+      padding: .3rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: .5rem;
+    }
+
+    .achieve-list li::before {
+      content: '◈';
+      color: var(--accent);
+      font-size: .6rem;
+      margin-top: .35rem;
+      flex-shrink: 0;
+    }
+
+    /* Soft Skills */
+    .soft-skills-wrap {
+      margin-top: 3rem;
+    }
+
+    .soft-skills-title {
+      font-family: 'Orbitron', monospace;
+      font-size: .8rem;
+      color: var(--accent);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .soft-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+    }
+
+    .soft-pill {
+      background: linear-gradient(135deg, rgba(0, 200, 255, 0.08), rgba(26, 75, 140, 0.15));
+      border: 1px solid rgba(0, 200, 255, 0.2);
+      border-radius: 999px;
+      padding: .5rem 1.4rem;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    /* ───────────────────────────────────────────
+     PAGE 8 — CONTACT
+  ─────────────────────────────────────────── */
+    #contact {
+      background: var(--navy-2);
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .goals-list {
+      list-style: none;
+    }
+
+    .goals-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: .9rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: .92rem;
+      color: var(--text);
+    }
+
+    .goal-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: .4rem;
+      flex-shrink: 0;
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .contact-info-card {
+      background: var(--navy-3);
+      border: 1px solid rgba(0, 200, 255, 0.15);
+      border-radius: 14px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-info-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: .9rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .contact-row:last-child {
+      border-bottom: none;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: rgba(0, 200, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .15rem;
+    }
+
+    .contact-val {
+      font-size: .88rem;
+      color: var(--text);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(0, 200, 255, 0.08);
+      text-align: center;
+      padding: 2rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      color: var(--text-dim);
+      letter-spacing: .1em;
+    }
+
+    footer span {
+      color: var(--accent);
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      margin-bottom: 2.5rem;
+      border-radius: 2px;
+    }
+
+    /* ── FADE IN ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fade-up .8s ease forwards;
+    }
+
+    @keyframes fade-up {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .delay-1 {
+      animation-delay: .15s;
+    }
+
+    .delay-2 {
+      animation-delay: .3s;
+    }
+
+    .delay-3 {
+      animation-delay: .45s;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+
+      #cover .section-inner,
+      .about-grid,
+      .skills-grid,
+      .projects-grid,
+      .mini-grid,
+      .achieve-grid,
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .edu-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .cover-visual {
+        display: none;
+      }
+
+      nav {
+        padding: 0 1.5rem;
+      }
+
+      .nav-links {
+        gap: 1.2rem;
+      }
+
+      section {
+        padding: 100px 5vw 60px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <a href="#cover" class="nav-logo">NM.ECE</a>
+    <ul class="nav-links">
+      <li><a href="#cover">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══════════════════════════════════
+     PAGE 1 — COVER
+══════════════════════════════════ -->
+  <section id="cover" class="grid-bg noise">
+    <div class="section-inner">
+      <!-- LEFT TEXT -->
+      <div>
+        <div class="cover-tag fade-in">Portfolio 2024–2027</div>
+        <h1 class="cover-name fade-in delay-1">
+          Neuwin
+          <span>Manasseh</span>
+        </h1>
+        <p class="cover-role fade-in delay-2">Electronics &amp; Communication Engineering Student</p>
+        <p class="cover-college fade-in delay-2">SNS College of Technology · Coimbatore, Tamil Nadu</p>
+
+        <blockquote class="cover-objective fade-in delay-3">
+          To build innovative automation and IoT systems that solve real-world problems. I aim to apply my knowledge in
+          electronics, embedded systems, and intelligent control to develop efficient and smart technologies.
+        </blockquote>
+
+        <div class="contact-pills fade-in delay-3">
+          <a href="mailto:your@email.com" class="contact-pill">
+            <span class="icon">📧</span> your@email.com
+          </a>
+          <a href="tel:+91XXXXXXXXXX" class="contact-pill">
+            <span class="icon">📞</span> +91 XXXXXXXXXX
+          </a>
+          <a href="#" class="contact-pill">
+            <span class="icon">🔗</span> LinkedIn
+          </a>
+          <a href="#" class="contact-pill">
+            <span class="icon">💻</span> GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT VISUAL -->
+      <div class="cover-visual">
+        <div class="radar-wrap">
+          <div class="radar-ring"></div>
+          <div class="radar-ring"></div>
+          <div class="radar-ring"></div>
+          <div class="radar-ring"></div>
+          <div class="radar-sweep"></div>
+          <div class="radar-center"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+     PAGE 2 — ABOUT
+══════════════════════════════════ -->
+  <section id="about" class="grid-bg">
+    <div class="section-inner">
+      <div class="section-label">02 — About</div>
+      <h2 class="section-title">About <span>Me</span></h2>
+      <div class="divider"></div>
+
+      <div class="about-grid">
+        <!-- LEFT CARD -->
+        <div>
+          <div class="about-card">
+            <div class="about-avatar">NM</div>
+            <div class="about-stat-label">Full Name</div>
+            <div class="about-stat-val">Neuwin Manasseh</div>
+            <div class="about-stat-label">Degree</div>
+            <div class="about-stat-val">B.E. Electronics &amp; Comm. Engg.</div>
+            <div class="about-stat-label">Institution</div>
+            <div class="about-stat-val">SNS College of Technology</div>
+            <div class="about-stat-label">Batch</div>
+            <div class="about-stat-val">2023 – 2027</div>
+            <div class="interest-tags">
+              <span class="tag">Automation</span>
+              <span class="tag">IoT</span>
+              <span class="tag">Embedded</span>
+              <span class="tag">Music Production</span>
+              <span class="tag">Circuit Simulation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT BIO -->
+        <div class="about-bio">
+          <p>
+            My name is <strong style="color:var(--white)">Neuwin Manasseh</strong>, and I am currently pursuing a
+            Bachelor of Engineering in Electronics and Communication Engineering at SNS College of Technology,
+            Coimbatore.
+          </p>
+          <p>
+            I have a strong passion for automation systems, embedded electronics, and Internet of Things (IoT)
+            technologies. I enjoy designing circuits, building prototypes, and integrating sensors with microcontrollers
+            to develop smart solutions.
+          </p>
+          <p>
+            Apart from academics, I am also interested in <strong style="color:var(--accent)">music production</strong>
+            and <strong style="color:var(--accent)">circuit simulation</strong>, which help me improve creativity and
+            technical thinking.
+          </p>
+          <p>
+            I am always eager to learn new technologies and participate in technical competitions, workshops, and
+            ideathons to enhance my knowledge and practical skills.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+     PAGE 3 — EDUCATION
+══════════════════════════════════ -->
+  <section id="education" class="grid-bg noise">
+    <div class="section-inner">
+      <div class="section-label">03 — Education</div>
+      <h2 class="section-title">Educational <span>Qualification</span></h2>
+      <div class="divider"></div>
+
+      <div class="edu-block">
+        <div class="edu-degree">Bachelor of Engineering (B.E.) — Electronics &amp; Communication</div>
+        <div class="edu-college">SNS College of Technology, Coimbatore</div>
+        <div class="edu-year">2023 – 2027</div>
+
+        <div class="edu-cols">
+          <div>
+            <div class="edu-list-title">Relevant Subjects</div>
+            <ul class="edu-list">
+              <li>Digital Electronics</li>
+              <li>Embedded Systems</li>
+              <li>Microcontrollers &amp; Microprocessors</li>
+              <li>Communication Systems</li>
+              <li>Signal Processing</li>
+              <li>Control Systems</li>
+            </ul>
+          </div>
+          <div>
+            <div class="edu-list-title">Key Academic Skills</div>
+            <ul class="edu-list">
+              <li>Circuit Design</li>
+              <li>Sensor Integration</li>
+              <li>Embedded Programming</li>
+              <li>IoT System Development</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+     PAGE 4 — SKILLS
+══════════════════════════════════ -->
+  <section id="skills" class="grid-bg">
+    <div class="section-inner">
+      <div class="section-label">04 — Skills</div>
+      <h2 class="section-title">Technical <span>Skills</span></h2>
+      <div class="divider"></div>
+
+      <div class="skills-grid">
+        <!-- Programming -->
+        <div class="skill-card">
+          <div class="skill-card-icon">⌨️</div>
+          <div class="skill-card-title">Programming</div>
+          <div class="skill-item"><span class="skill-name">C Programming</span>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar" style="width:85%"></div>
+            </div>
+          </div>
+          <div class="skill-item"><span class="skill-name">Embedded C</span>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar" style="width:80%"></div>
+            </div>
+          </div>
+          <div class="skill-item"><span class="skill-name">Basic Python</span>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar" style="width:60%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Electronics -->
+        <div class="skill-card">
+          <div class="skill-card-icon">🔌</div>
+          <div class="skill-card-title">Electronics &amp; Hardware</div>
+          <div class="skill-item"><span class="skill-name">ESP32 / MCU</span>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar" style="width:82%"></div>
+            </div>
+          </div>
+          <div class="skill-item"><span class="skill-name">Arduino Dev</span>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar" style="width:85%"></div>
+            </div>
+          </div>
+          <div class="skill-item"><span class="skill-name">Sensor Interfacing</span>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar" style="width:78%"></div>
+            </div>
+          </div>
+          <div class="skill-item"><span class="skill-name">PCB Basics</span>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar" style="width:55%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Software -->
+        <div class="skill-card">
+          <div class="skill-card-icon">🛠️</div>
+          <div class="skill-card-title">Software Tools</div>
+          <div class="skill-item"><span class="skill-name">Proteus (Simulation)</span>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar" style="width:80%"></div>
+            </div>
+          </div>
+          <div class="skill-item"><span class="skill-name">MATLAB (Basic)</span>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar" style="width:50%"></div>
+            </div>
+          </div>
+          <div class="skill-item"><span class="skill-name">FL Studio</span>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar" style="width:70%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technologies -->
+        <div class="skill-card">
+          <div class="skill-card-icon">📡</div>
+          <div class="skill-card-title">Technologies</div>
+          <div class="skill-item"><span class="skill-name">Internet of Things</span>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar" style="width:78%"></div>
+            </div>
+          </div>
+          <div class="skill-item"><span class="skill-name">Automation Systems</span>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar" style="width:75%"></div>
+            </div>
+          </div>
+          <div class="skill-item"><span class="skill-name">Wireless Comm.</span>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar" style="width:68%"></div>
+            </div>
+          </div>
+          <div class="skill-item"><span class="skill-name">Smart Energy</span>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar" style="width:65%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+     PAGE 5 — PROJECTS
+══════════════════════════════════ -->
+  <section id="projects" class="grid-bg noise">
+    <div class="section-inner">
+      <div class="section-label">05 — Projects</div>
+      <h2 class="section-title">Major <span>Projects</span></h2>
+      <div class="divider"></div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <div class="project-card">
+          <div class="project-num">01</div>
+          <div class="project-title">Smart Battery Management System</div>
+          <p class="project-desc">
+            Developed an intelligent BMS using microcontrollers and sensors for efficient monitoring and smart power
+            management of battery systems.
+          </p>
+          <ul class="project-features">
+            <li>Voltage monitoring</li>
+            <li>Current sensing</li>
+            <li>Temperature monitoring</li>
+            <li>Smart power management</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="tech-badge">ESP32</span>
+            <span class="tech-badge">Sensors</span>
+            <span class="tech-badge">Embedded C</span>
+            <span class="tech-badge">IoT</span>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card">
+          <div class="project-num">02</div>
+          <div class="project-title">IoT LED Control System</div>
+          <p class="project-desc">
+            Designed a system to control LED devices remotely using ESP32 and IoT workflows, enabling wireless and
+            internet-based automation.
+          </p>
+          <ul class="project-features">
+            <li>Wireless LED control</li>
+            <li>Internet connectivity</li>
+            <li>Automation workflows</li>
+            <li>Real-time response</li>
+          </ul>
+          <div class="tech-stack">
+            <span class="tech-badge">ESP32</span>
+            <span class="tech-badge">Wi-Fi</span>
+            <span class="tech-badge">MQTT</span>
+            <span class="tech-badge">Automation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+     PAGE 6 — MINI PROJECTS
+══════════════════════════════════ -->
+  <section id="mini-projects" class="grid-bg">
+    <div class="section-inner">
+      <div class="section-label">06 — Experiments</div>
+      <h2 class="section-title">Mini Projects &amp; <span>Experiments</span></h2>
+      <div class="divider"></div>
+
+      <div class="mini-grid">
+        <!-- Thermostat -->
+        <div class="mini-card">
+          <div class="mini-icon">🌡️</div>
+          <div class="mini-title">Thermostat using NTC Thermistor</div>
+          <p class="mini-sub">Designed a simple temperature monitoring circuit using an NTC thermistor for accurate
+            real-time temperature measurement.</p>
+          <div class="mini-apps">
+            <span>Temperature control systems</span>
+            <span>Smart cooling devices</span>
+            <span>Home automation</span>
+          </div>
+        </div>
+
+        <!-- Power Supply -->
+        <div class="mini-card">
+          <div class="mini-icon">⚡</div>
+          <div class="mini-title">Variable Power Supply using Op-Amp</div>
+          <p class="mini-sub">Created a variable voltage output using LM358 operational amplifier with compact design
+            and efficient voltage control.</p>
+          <div class="mini-apps">
+            <span>Adjustable output voltage</span>
+            <span>Compact circuit design</span>
+            <span>Efficient voltage control</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+     PAGE 7 — ACHIEVEMENTS
+══════════════════════════════════ -->
+  <section id="achievements" class="grid-bg noise">
+    <div class="section-inner">
+      <div class="section-label">07 — Achievements</div>
+      <h2 class="section-title">Achievements &amp; <span>Activities</span></h2>
+      <div class="divider"></div>
+
+      <div class="achieve-grid">
+        <div class="achieve-card">
+          <div class="achieve-icon">🏆</div>
+          <div class="achieve-title">Technical Activities</div>
+          <ul class="achieve-list">
+            <li>Participated in Ideathon competitions</li>
+            <li>Developed multiple IoT prototype systems</li>
+            <li>Embedded programming &amp; circuit design practice</li>
+          </ul>
+        </div>
+
+        <div class="achieve-card">
+          <div class="achieve-icon">📚</div>
+          <div class="achieve-title">Workshops &amp; Learning</div>
+          <ul class="achieve-list">
+            <li>IoT and Embedded Systems learning</li>
+            <li>Circuit simulation training</li>
+            <li>Automation systems research</li>
+          </ul>
+        </div>
+
+        <div class="achieve-card">
+          <div class="achieve-icon">🧠</div>
+          <div class="achieve-title">Certifications</div>
+          <ul class="achieve-list">
+            <li>Arduino &amp; ESP32 Development</li>
+            <li>Embedded Systems Fundamentals</li>
+            <li>IoT Systems Design</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="soft-skills-wrap">
+        <div class="soft-skills-title">Soft Skills</div>
+        <div class="soft-grid">
+          <span class="soft-pill">🧩 Problem Solving</span>
+          <span class="soft-pill">🤝 Teamwork</span>
+          <span class="soft-pill">💡 Creativity</span>
+          <span class="soft-pill">🔍 Analytical Thinking</span>
+          <span class="soft-pill">⏱️ Time Management</span>
+          <span class="soft-pill">🗣️ Communication</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+     PAGE 8 — CONTACT
+══════════════════════════════════ -->
+  <section id="contact" class="grid-bg">
+    <div class="section-inner">
+      <div class="section-label">08 — Contact</div>
+      <h2 class="section-title">Future Goals &amp; <span>Contact</span></h2>
+      <div class="divider"></div>
+
+      <div class="contact-wrap">
+        <!-- Goals -->
+        <div>
+          <h3
+            style="font-family:'Orbitron',monospace; font-size:.85rem; color:var(--accent); letter-spacing:.15em; text-transform:uppercase; margin-bottom:1.5rem;">
+            Future Goals</h3>
+          <p style="font-size:.88rem; color:var(--text-dim); margin-bottom:1.5rem; line-height:1.8;">
+            My goal is to become an expert in the following areas and contribute to building smart, sustainable
+            electronic systems that improve efficiency in industries and daily life.
+          </p>
+          <ul class="goals-list">
+            <li>
+              <div class="goal-dot"></div>Embedded Systems Engineering
+            </li>
+            <li>
+              <div class="goal-dot"></div>Artificial Intelligence for IoT
+            </li>
+            <li>
+              <div class="goal-dot"></div>Smart Energy Systems
+            </li>
+            <li>
+              <div class="goal-dot"></div>Automation Technologies
+            </li>
+            <li>
+              <div class="goal-dot"></div>Research &amp; Innovation in Electronics
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info-card">
+          <div class="contact-row">
+            <div class="contact-icon">👤</div>
+            <div>
+              <div class="contact-label">Name</div>
+              <div class="contact-val">Neuwin Manasseh</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Phone</div>
+              <div class="contact-val">+91 xxxxxxxxxx</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">📧</div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-val">neuwinmanasseh95@gmail.com</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Location</div>
+              <div class="contact-val">Coimbatore, Tamil Nadu, India</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">🔗</div>
+            <div>
+              <div class="contact-label">LinkedIn</div>
+              <div class="contact-val">https://www.linkedin.com/in/neuwin-manasseh-i-b37407375/</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">💻</div>
+            <div>
+              <div class="contact-label">GitHub</div>
+              <div class="contact-val">https://github.com/neuwinmanasseh95-lab</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p>Designed &amp; Built by <span>Neuwin Manasseh</span> · ECE · SNS College of Technology · <span>2024</span></p>
+  </footer>
+
+  <script>
+    // Intersection Observer for scroll-triggered fade-ins
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.skill-card, .project-card, .mini-card, .achieve-card, .about-card, .edu-block, .contact-info-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'opacity .7s ease, transform .7s ease';
+      observer.observe(el);
+    });
+
+    // Active nav link
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 80) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--accent)' : '';
+      });
+    });
+  </script>
+</body>
+
+</html>
